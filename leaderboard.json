@@ -1,0 +1,303 @@
+[
+  {
+    "domain": "bindawoodholding.com",
+    "label": "bindawood",
+    "kind": "E-commerce, Saudi Arabia",
+    "score": 39,
+    "measured": "2026-12-14",
+    "report": "/reports/bindawoodholding.com.html",
+    "url": "https://www.bindawoodholding.com/ar/",
+    "note": "No dir attribute on <html>. 1,222 physical left/right declarations against 2 direction-aware ones."
+  },
+  {
+    "domain": "centrepoint.com",
+    "label": "centrepoint",
+    "kind": "E-commerce, UAE",
+    "score": 41,
+    "measured": "2026-12-14",
+    "report": "/reports/centrepoint.com.html",
+    "url": "http://www.centrepoint.com/ar/",
+    "note": "No dir attribute on <html>. 940 physical left/right declarations against 0 direction-aware ones."
+  },
+  {
+    "domain": "alrajhibank.com.sa",
+    "label": "Al Rajhi Bank",
+    "kind": "Bank, Saudi Arabia",
+    "score": 48,
+    "measured": "2026-12-14",
+    "report": "/reports/alrajhibank.com.sa.html",
+    "url": "https://www.alrajhibank.com.sa/ar/",
+    "note": "No dir attribute on <html>. 367 physical left/right declarations against 154 direction-aware ones."
+  },
+  {
+    "domain": "tamara.co",
+    "label": "tamara",
+    "kind": "Fintech, Saudi Arabia",
+    "score": 49,
+    "measured": "2026-12-14",
+    "report": "/reports/tamara.co.html",
+    "url": "https://tamara.co/ar-sa",
+    "note": "1,310 physical left/right declarations against 12 direction-aware ones. The page runs 122px wider than the screen in RTL mode."
+  },
+  {
+    "domain": "unifonic.com",
+    "label": "Unifonic",
+    "kind": "Fintech, Saudi Arabia",
+    "score": 50,
+    "measured": "2026-12-14",
+    "report": "/reports/unifonic.com.html",
+    "url": "https://www.unifonic.com/ar/",
+    "note": "363 physical left/right declarations against 5 direction-aware ones. Something sits off the visible edge in RTL."
+  },
+  {
+    "domain": "tailwindcss.com",
+    "label": "tailwindcss.com",
+    "kind": "Framework docs",
+    "score": 51,
+    "measured": "2026-12-13",
+    "report": "/reports/tailwindcss.html",
+    "url": "https://tailwindcss.com/",
+    "note": "Direction never declared, 312 left/right rules, 13 font stacks with no Arabic."
+  },
+  {
+    "domain": "stc.com.sa",
+    "label": "stc",
+    "kind": "Telecom, Saudi Arabia",
+    "score": 51,
+    "measured": "2026-12-14",
+    "report": "/reports/brands/stc.html",
+    "url": "https://www.stc.com.sa/ar/personal/home.html",
+    "note": "The Arabic page is right; the stylesheet under it is not. stc.com.sa/ redirects to the English page, so the Arabic home is /ar/personal/home.html."
+  },
+  {
+    "domain": "shopify.com",
+    "label": "shopify.com",
+    "kind": "E-commerce platform",
+    "score": 53,
+    "measured": "2026-12-13",
+    "report": "/sample-audit.html",
+    "url": "https://www.shopify.com/",
+    "note": "Fixed at dir=ltr with no Arabic mode, and a font stack with no Arabic in it."
+  },
+  {
+    "domain": "thechefz.co",
+    "label": "The Chefz",
+    "kind": "Delivery, Saudi Arabia",
+    "score": 57,
+    "measured": "2026-12-14",
+    "report": "/reports/thechefz.co.html",
+    "url": "https://thechefz.co/ar/",
+    "note": "898 physical left/right declarations against 9 direction-aware ones. 6 font stacks with no Arabic family in them."
+  },
+  {
+    "domain": "faces.ae",
+    "label": "Faces",
+    "kind": "E-commerce, UAE",
+    "score": 57,
+    "measured": "2026-12-14",
+    "report": "/reports/faces.ae.html",
+    "url": "https://www.faces.ae/ar",
+    "note": "2,770 physical left/right declarations against 4 direction-aware ones. 10 font stacks with no Arabic family in them."
+  },
+  {
+    "domain": "emiratesnbd.com",
+    "label": "Emirates NBD",
+    "kind": "Bank, UAE",
+    "score": 57,
+    "measured": "2026-12-14",
+    "report": "/reports/emiratesnbd.com.html",
+    "url": "https://www.emiratesnbd.com/ar",
+    "note": "2,769 physical left/right declarations against 9 direction-aware ones. 17 font stacks with no Arabic family in them."
+  },
+  {
+    "domain": "propertyfinder.ae",
+    "label": "Property Finder",
+    "kind": "Real estate, UAE",
+    "score": 57,
+    "measured": "2026-12-14",
+    "report": "/reports/propertyfinder.ae.html",
+    "url": "https://www.propertyfinder.ae/ar",
+    "note": "1,129 physical left/right declarations against 29 direction-aware ones. 16 font stacks with no Arabic family in them."
+  },
+  {
+    "domain": "cbd.ae",
+    "label": "Commercial Bank of Dubai",
+    "kind": "Bank, UAE",
+    "score": 57,
+    "measured": "2026-12-13",
+    "report": "/reports/brands/cbd.html",
+    "url": "https://www.cbd.ae/ar",
+    "note": "Left/right rules and a menu that still aligns to the physical left. The Arabic page answers a browser but refuses a server request, so it is measured in the browser only.",
+    "blocked": true
+  },
+  {
+    "domain": "hyperpay.com",
+    "label": "HyperPay",
+    "kind": "Fintech, Saudi Arabia",
+    "score": 61,
+    "measured": "2026-12-14",
+    "report": "/reports/hyperpay.com.html",
+    "url": "https://www.hyperpay.com/ar/",
+    "note": "187 physical left/right declarations against 1 direction-aware ones. 6 font stacks with no Arabic family in them."
+  },
+  {
+    "domain": "naqelexpress.com",
+    "label": "Naqel Express",
+    "kind": "Logistics, Saudi Arabia",
+    "score": 61,
+    "measured": "2026-12-14",
+    "report": "/reports/naqelexpress.com.html",
+    "url": "https://www.naqelexpress.com/ar/ae/",
+    "note": "1,929 physical left/right declarations against 3 direction-aware ones. 11 font stacks with no Arabic family in them."
+  },
+  {
+    "domain": "shipa.com",
+    "label": "Shipa",
+    "kind": "Logistics, UAE",
+    "score": 61,
+    "measured": "2026-12-14",
+    "report": "/reports/shipa.com.html",
+    "url": "https://shipa.com/ar/",
+    "note": "158 physical left/right declarations against 0 direction-aware ones. 2 font stacks with no Arabic family in them."
+  },
+  {
+    "domain": "damacproperties.com",
+    "label": "DAMAC",
+    "kind": "Real estate, UAE",
+    "score": 61,
+    "measured": "2026-12-14",
+    "report": "/reports/damacproperties.com.html",
+    "url": "https://www.damacproperties.com/ar/",
+    "note": "656 physical left/right declarations against 18 direction-aware ones. 11 font stacks with no Arabic family in them."
+  },
+  {
+    "domain": "wasalt.sa",
+    "label": "Wasalt",
+    "kind": "Real estate, Saudi Arabia",
+    "score": 65,
+    "measured": "2026-12-14",
+    "report": "/reports/wasalt.sa.html",
+    "url": "https://wasalt.sa",
+    "note": "1,541 physical left/right declarations against 20 direction-aware ones. 5 font stacks with no Arabic family in them."
+  },
+  {
+    "domain": "geidea.net",
+    "label": "Geidea",
+    "kind": "Fintech, Saudi Arabia",
+    "score": 69,
+    "measured": "2026-12-14",
+    "report": "/reports/geidea.net.html",
+    "url": "https://www.geidea.net/ksa/ar",
+    "note": "242 physical left/right declarations against 13 direction-aware ones. 15 font stacks with no Arabic family in them."
+  },
+  {
+    "domain": "foodics.com",
+    "label": "Foodics",
+    "kind": "Fintech, Saudi Arabia",
+    "score": 70,
+    "measured": "2026-12-14",
+    "report": "/reports/foodics.com.html",
+    "url": "https://www.foodics.com/ar/",
+    "note": "1,288 physical left/right declarations against 247 direction-aware ones. 10 font stacks with no Arabic family in them."
+  },
+  {
+    "domain": "roshn.sa",
+    "label": "ROSHN",
+    "kind": "Real estate, Saudi Arabia",
+    "score": 71,
+    "measured": "2026-12-14",
+    "report": "/reports/roshn.sa.html",
+    "url": "https://roshn.sa/ar",
+    "note": "6 font stacks with no Arabic family in them. 416 physical left/right declarations against 235 direction-aware ones."
+  },
+  {
+    "domain": "ounass.ae",
+    "label": "Ounass",
+    "kind": "E-commerce, UAE",
+    "score": 74,
+    "measured": "2026-12-14",
+    "report": "/reports/ounass.ae.html",
+    "url": "https://ar.ounass.ae",
+    "note": "495 physical left/right declarations against 96 direction-aware ones. 6 font stacks with no Arabic family in them."
+  },
+  {
+    "domain": "mashreq.com",
+    "label": "Mashreq",
+    "kind": "Bank, UAE",
+    "score": 75,
+    "measured": "2026-12-14",
+    "report": "/reports/mashreq.com.html",
+    "url": "https://www.mashreq.com/ar/uae/neo/",
+    "note": "3 font stacks with no Arabic family in them. 893 physical left/right declarations against 2,742 direction-aware ones."
+  },
+  {
+    "domain": "hungerstation.com",
+    "label": "HungerStation",
+    "kind": "Delivery, Saudi Arabia",
+    "score": 78,
+    "measured": "2026-12-14",
+    "report": "/reports/hungerstation.com.html",
+    "url": "https://hungerstation.com/sa-ar",
+    "note": "139 physical left/right declarations against 51 direction-aware ones. 9 font stacks with no Arabic family in them."
+  },
+  {
+    "domain": "tabby.ai",
+    "label": "Tabby",
+    "kind": "Fintech, UAE",
+    "score": 79,
+    "measured": "2026-12-14",
+    "report": "/reports/tabby.ai.html",
+    "url": "https://tabby.ai/ar-KW",
+    "note": "6 font stacks with no Arabic family in them. 184 physical left/right declarations against 269 direction-aware ones."
+  },
+  {
+    "domain": "nana.sa",
+    "label": "Nana",
+    "kind": "Delivery, Saudi Arabia",
+    "score": 79,
+    "measured": "2026-12-14",
+    "report": "/reports/nana.sa.html",
+    "url": "https://nana.sa/arabic",
+    "note": "4 font stacks with no Arabic family in them. 74 physical left/right declarations against 52 direction-aware ones."
+  },
+  {
+    "domain": "ikea.com",
+    "label": "IKEA Jordan",
+    "kind": "E-commerce, Jordan",
+    "score": 81,
+    "measured": "2026-12-14",
+    "report": "/reports/ikea.com.html",
+    "url": "https://www.ikea.com/jo/ar/",
+    "note": "2 font stacks with no Arabic family in them. 969 physical left/right declarations against 1,419 direction-aware ones."
+  },
+  {
+    "domain": "ninja.sa",
+    "label": "Ninja",
+    "kind": "Delivery, Saudi Arabia",
+    "score": 83,
+    "measured": "2026-12-14",
+    "report": "/reports/ninja.sa.html",
+    "url": "https://ninja.sa/ar",
+    "note": "2 font stacks with no Arabic family in them. 2 strings overflow when translated."
+  },
+  {
+    "domain": "talabat.com",
+    "label": "talabat",
+    "kind": "Delivery, Gulf-wide",
+    "score": 83,
+    "measured": "2026-12-14",
+    "report": "/reports/brands/talabat.html",
+    "url": "https://www.talabat.com/ar/uae",
+    "note": "Real RTL. What is left is type and a handful of unmirrored arrows."
+  },
+  {
+    "domain": "lean.sa",
+    "label": "Lean Technologies",
+    "kind": "Fintech, Saudi Arabia",
+    "score": 84,
+    "measured": "2026-12-14",
+    "report": "/reports/lean.sa.html",
+    "url": "https://lean.sa/ar",
+    "note": "74 physical left/right declarations against 180 direction-aware ones. 1 string overflows when translated."
+  }
+]
