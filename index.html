@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic readiness check: paste a URL, get a score out of 100</title>
+<meta name="description" content="Paste any URL and get a score out of 100 for Arabic readiness, with the exact CSS rules that break it. Free, no signup, no email. Ten checks in about ten seconds.">
+<meta property="og:title" content="Paste a URL. See what breaks when it speaks Arabic.">
+<meta property="og:description" content="A free Arabic readiness check: score out of 100, the faults, and the CSS rules behind them. No signup.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://arabic-readiness.vercel.app/check">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  [lang="ar"], [dir="rtl"] { font-family: "Noto Sans Arabic", "IBM Plex Sans Arabic", system-ui, sans-serif; letter-spacing: normal; }
+  html, body { max-width:100%; overflow-x:hidden; }
+  .box, .grid2 > *, .wrap > * { min-width:0; }
+  .box pre, pre { max-width:100%; overflow-x:auto; }
+  :root{
+    --ink:#0d1117; --ink-2:#3d4653; --muted:#6b7684; --line:#e5e9ef; --bg:#ffffff; --bg-2:#f6f8fb;
+    --accent:#0b6b5f; --accent-2:#0e8577; --warn:#b42318; --amber:#a15c00; --ok:#0b6b5f;
+    --max:1000px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .tscroll{overflow-x:auto;max-width:calc(100vw - 48px);-webkit-overflow-scrolling:touch}
+  @media(min-width:760px){.tscroll{max-width:100%}}
+  @media(max-width:759px){
+    table.board, table.checks{table-layout:fixed;width:100%}
+    table.board th, table.board td, table.checks th, table.checks td{white-space:normal;overflow-wrap:anywhere}
+    table.board td.dm{white-space:normal}
+    table.board td.sc{width:52px}
+  }
+  header.nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.01em;font-size:16px;text-decoration:none}
+  .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),#0f9b88);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+  .nav a.lnk{font-size:14px;color:var(--ink-2);text-decoration:none;margin-left:18px}
+  .nav a.lnk:hover{color:var(--ink)}
+  .nav a.cta{background:var(--ink);color:#fff;text-decoration:none;padding:9px 15px;border-radius:9px;font-size:14px;font-weight:600}
+  .hide-sm{display:none}
+  @media(min-width:760px){.hide-sm{display:inline}}
+
+  .hero{padding:56px 0 8px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);background:#eaf6f3;border:1px solid #cfe9e3;padding:6px 11px;border-radius:999px}
+  h1{font-size:clamp(31px,4.6vw,50px);line-height:1.07;letter-spacing:-.032em;margin:20px 0 16px;font-weight:800;max-width:22ch}
+  .lede{font-size:clamp(16.5px,1.9vw,19px);color:var(--ink-2);max-width:64ch;margin:0 0 26px}
+
+  form.check{display:flex;gap:10px;flex-wrap:wrap;max-width:720px}
+  .field{flex:1 1 320px;display:flex;align-items:center;background:#fff;border:1.5px solid #cdd5df;border-radius:12px;padding:0 14px;transition:.15s}
+  .field:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(11,107,95,.1)}
+  .field span{color:var(--muted);font-size:15px;user-select:none}
+  .field input{flex:1;border:0;outline:0;font:16px/1 inherit;font-family:inherit;padding:16px 6px;color:var(--ink);background:transparent;min-width:0}
+  button.go{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:16px 24px;font:650 16px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+  button.go:hover{background:var(--accent-2)}
+  button.go:disabled{opacity:.6;cursor:progress}
+  .micro{color:var(--muted);font-size:13.5px;margin:12px 0 0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+  .chip{font-size:13px;color:var(--ink-2);background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;font-family:var(--mono)}
+  .chip:hover{border-color:#c9d2dc;color:var(--ink)}
+
+  #result{margin:34px 0 0;scroll-margin-top:80px}
+  .card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(13,17,23,.04)}
+  .card-top{display:grid;grid-template-columns:1fr;gap:0}
+  @media(min-width:720px){.card-top{grid-template-columns:220px 1fr}}
+  .score-box{padding:26px 24px;background:var(--bg-2);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
+  @media(min-width:720px){.score-box{border-bottom:0;border-right:1px solid var(--line)}}
+  .dial{position:relative;width:132px;height:132px;margin-bottom:14px}
+  .dial svg{transform:rotate(-90deg)}
+  .dial .num{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-weight:800;letter-spacing:-.03em}
+  .dial .num small{font-size:14px;font-weight:600;color:var(--muted);margin-left:2px}
+  .verdict{font-weight:750;font-size:15px;letter-spacing:-.01em}
+  .verdict-line{font-size:14px;color:var(--ink-2);margin:6px 0 0;max-width:34ch}
+  .who{padding:24px}
+  .who .dom{font-family:var(--mono);font-size:13.5px;color:var(--muted);word-break:break-all}
+  .who h2{font-size:22px;letter-spacing:-.02em;margin:8px 0 4px;font-weight:750}
+  .faults{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
+  .fault{border-left:3px solid var(--warn);padding:2px 0 2px 14px}
+  .fault.warn{border-color:var(--amber)}
+  .fault h3{font-size:15.5px;margin:0 0 4px;font-weight:700}
+  .fault p{margin:0;font-size:14.5px;color:var(--ink-2)}
+  .fault .fix{margin:7px 0 0;font-size:14px;color:var(--ink);background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+  .fault .fix b{font-weight:700}
+  .share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px 24px;border-top:1px solid var(--line);background:#fff}
+  .share button{background:#fff;border:1px solid #cdd5df;border-radius:9px;padding:9px 14px;font:600 13.5px/1 inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+  .share button:hover{border-color:var(--ink)}
+  .share .hint{font-size:13px;color:var(--muted)}
+  details.all{border-top:1px solid var(--line);background:#fff}
+  details.all summary{cursor:pointer;padding:14px 24px;font-weight:650;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details.all summary::-webkit-details-marker{display:none}
+  details.all summary::after{content:"+";color:var(--muted);font-weight:600}
+  details.all[open] summary::after{content:"–"}
+  table.checks{width:100%;border-collapse:collapse;font-size:14px}
+  table.checks td{padding:11px 24px;border-top:1px solid var(--line);vertical-align:top}
+  table.checks td.pts{text-align:right;font-family:var(--mono);white-space:nowrap;color:var(--ink-2);width:70px}
+  .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-right:7px;vertical-align:1px}
+  .pill.pass{background:#e7f4f1;color:var(--ok)}
+  .pill.warn{background:#fdf1e3;color:var(--amber)}
+  .pill.fail{background:#fdeceb;color:var(--warn)}
+  .pill.na{background:#eef1f5;color:var(--muted)}
+  .cfind{display:block;color:var(--ink-2);font-size:13.5px;margin-top:3px}
+  .err{border:1px solid #f3c9c5;background:#fdf4f3;border-radius:14px;padding:20px 22px}
+  .err h3{margin:0 0 6px;font-size:17px}
+  .err p{margin:0;color:var(--ink-2);font-size:15px}
+
+  .lead{margin:14px 0 0;font-size:15px;color:var(--ink-2);background:#fffbe9;border:1px solid #f0e2b8;border-radius:10px;padding:12px 14px;display:none}
+  .lead a{font-weight:650}
+
+  section{padding:56px 0 0}
+  h2.sec{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;margin:0 0 10px;font-weight:780}
+  p.sec-sub{color:var(--ink-2);max-width:66ch;margin:0 0 24px;font-size:16px}
+  table.board{width:100%;border-collapse:collapse;font-size:15px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  table.board th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 16px;background:var(--bg-2);border-bottom:1px solid var(--line);font-weight:700}
+  table.board td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.board tr:last-child td{border-bottom:0}
+  table.board td.sc{font-family:var(--mono);font-weight:700;white-space:nowrap;width:64px}
+  table.board td.dm{font-family:var(--mono);font-size:14px;white-space:nowrap}
+  table.board td.dm small{display:block;font-family:inherit;font-size:12.5px;color:var(--muted)}
+  .bar{height:5px;border-radius:3px;background:#eef1f5;margin-top:6px;width:110px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent)}
+
+  .grid2{display:grid;gap:18px;grid-template-columns:1fr}
+  @media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+  .box{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:#fff}
+  .box h3{margin:0 0 8px;font-size:16.5px;letter-spacing:-.01em}
+  .box p{margin:0;font-size:14.5px;color:var(--ink-2)}
+  .box pre{margin:10px 0 0;background:#0d1117;color:#e6edf3;border-radius:9px;padding:12px 14px;font:12.5px/1.55 var(--mono);overflow:auto}
+  .box code{font-family:var(--mono);font-size:13px;background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+
+  .cta{margin:60px 0 0;background:var(--ink);color:#fff;border-radius:18px;padding:34px 30px}
+  .cta h2{margin:0 0 10px;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.02em}
+  .cta p{margin:0 0 20px;color:#c3ccd6;max-width:60ch}
+  .prices{display:grid;gap:12px;grid-template-columns:1fr;margin:0 0 22px}
+  @media(min-width:640px){.prices{grid-template-columns:repeat(3,1fr)}}
+  .price{border:1px solid #2a323d;border-radius:12px;padding:14px 16px;background:#131922}
+  .price b{display:block;font-size:20px;letter-spacing:-.02em}
+  .price span{font-size:13px;color:#9aa6b2}
+  .cta a.btn{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px}
+  footer{margin:64px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+  footer a{color:var(--ink-2)}
+  .skel{color:var(--muted)}
+  .bars{margin:18px 0 0;font-size:13.5px;color:var(--ink-2);background:#fffbe9;border:1px solid #f0e2b8;border-radius:10px;padding:11px 14px;max-width:780px;line-height:1.6}
+  .bars b{font-family:var(--mono);font-weight:700;color:var(--ink)}
+  .bars a{color:var(--accent);font-weight:600}
+  .box h3 a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+  .box h3 a:hover{border-color:var(--ink)}
+  .box .verify{margin:9px 0 0;font-size:13px;color:var(--muted)}
+  .box .verify b{color:var(--ink-2)}
+  table.board td img{width:120px;border:1px solid var(--line);border-radius:6px;margin-top:8px;display:block}
+  .xref{margin:0;padding:14px 24px;border-top:1px solid var(--line);background:#eaf6f3;font-size:14.5px;color:#12433c}
+  .xref a{font-weight:700;color:var(--accent)}
+  .fault a.more{font-size:13px;color:var(--accent);font-weight:650;text-decoration:none;margin-top:7px;display:inline-block}
+  .fault a.more:hover{text-decoration:underline}
+  @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+  .skel{animation:pulse 1.2s ease-in-out infinite}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><span class="mark">ع</span> Arabic readiness</a>
+    <nav>
+      <a class="lnk hide-sm" href="#board">Published audits</a>
+      <a class="lnk hide-sm" href="#method">How it scores</a>
+      <a class="cta" href="#fix">Fix it</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Free check · no signup · nothing stored</span>
+    <h1>Paste a URL. See what breaks when it speaks Arabic.</h1>
+    <p class="lede">Ten checks on your HTML and CSS, in about ten seconds, written for stores and products selling in Saudi Arabia and the Gulf. You get a score out of 100, the faults that cost you the points, and the exact rules behind them. No email, no account, no call.</p>
+
+    <form class="check" id="f">
+      <label class="field"><span>https://</span><input id="u" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="yourcompany.com" aria-label="The URL to check"></label>
+      <button class="go" id="go" type="submit">Check my site</button>
+    </form>
+    <p class="micro">Any public page. Some sites refuse automated requests; when that happens we say so instead of guessing.</p>
+    <p class="micro" style="margin-top:6px;color:#3d4653">Other checkers only tell you about your own site. This one also publishes what the Gulf's biggest brands score, so the number means something.</p>
+    <div class="chips">
+      <a class="chip" href="?u=aljazeera.net/ar">aljazeera.net/ar</a>
+      <a class="chip" href="?u=shopify.com">shopify.com</a>
+      <a class="chip" href="?u=tailwindcss.com">tailwindcss.com</a>
+    </div>
+    <p class="bars">Where this page and our own full audit both measured the same site, they landed this far apart:
+      <b>stc 47 / 51</b> · <b>tailwindcss 52 / 51</b> · <b>talabat 70 / 79</b> · <b>shopify 65 / 53</b>. Where they disagree the audit is right and this is the fast version.
+      <a href="#calibration">The working, and why the gap exists</a>.</p>
+
+    <div id="result" aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="board">
+    <h2 class="sec">What the Gulf's biggest brands score</h2>
+    <p class="sec-sub">Nobody else publishes this. The same rules, run on the live Arabic pages of companies your customers already buy from, so a score means something outside your own browser. A brand that scores well is published as prominently as one that does not.</p>
+    <div class="tscroll"><table class="board" id="board-table">
+      <thead><tr><th>Score</th><th>Site</th><th>What it is</th><th>What the number is made of</th></tr></thead>
+      <tbody id="board-body"><tr><td colspan="4" class="skel">Loading the published audits…</td></tr></tbody>
+    </table></div>
+    <p class="micro" id="board-note"></p>
+    <p class="micro">The instant checker reads the source; the table comes from the full browser pass. Where the two disagree, the table is the number we stand behind.</p>
+  </section>
+
+  <section id="method">
+    <h2 class="sec">What the number is made of</h2>
+    <p class="sec-sub">Ten checks, weighted to what a customer actually sees. Each one is a rule you can find in your own stylesheet, so the number can be argued with, which is the point.</p>
+    <div class="grid2" id="weights"></div>
+    <p class="micro" style="margin-top:18px">The full audit runs the same rules in a real browser and adds five checks that need a rendered page: live RTL render stability, label overflow after translation, computed direction on every element, numbers as actually painted, and icons as actually mirrored. Those five are what the published reports above include and this page cannot see.</p>
+  </section>
+
+  <section id="fixes">
+    <h2 class="sec">The faults, and the fix for each</h2>
+    <p class="sec-sub">Every item below is a real finding from an audit on this site. Each one has its own anchor, so when a check above points at a fault you can send a developer straight to the rule that is causing it, not to a blog post about RTL.</p>
+    <div class="grid2">
+
+      <div class="box" id="direction">
+        <h3><a href="#direction">1. Direction is declared on the document</a></h3>
+        <p><code>dir</code> on a wrapper <code>&lt;div&gt;</code> flips that box, not the document. Scrollbars, native form controls, and anything portalled outside the wrapper stay left-to-right. This is the most common defect in our audits: a bank we measured declares direction one level down, on a wrapper that happens to hold the whole page.</p>
+        <pre>&lt;html lang="ar" dir="rtl"&gt;</pre>
+        <p class="verify"><b>Verify:</b> Arabic text starts at the right edge, and the horizontal scrollbar sits at the left.</p>
+      </div>
+
+      <div class="box" id="logical">
+        <h3><a href="#logical">2. Logical properties instead of left and right</a></h3>
+        <p><code>margin-left</code>, <code>padding-right</code>, <code>border-left</code>, positioned <code>left</code>/<code>right</code> and corner radii never mirror. Logical properties flip with <code>dir</code>, so there is no second stylesheet to maintain and no override to forget.</p>
+        <pre>margin-left: 12px        → margin-inline-start: 12px
+padding-right: 8px       → padding-inline-end: 8px
+left: 0                  → inset-inline-start: 0
+border-top-left-radius   → border-start-start-radius
+box-shadow: 2px 0 …      → keep, and mirror with a [dir] rule</pre>
+        <p class="verify"><b>Verify:</b> set <code>dir="rtl"</code> on <code>&lt;html&gt;</code> in devtools and watch the layout mirror with no extra CSS.</p>
+      </div>
+
+      <div class="box" id="align">
+        <h3><a href="#align">3. Text aligns to the start, not the left</a></h3>
+        <p>Six text blocks still aligned left in one audit, twenty-four in another. The eye has to jump backwards at the end of every line.</p>
+        <pre>text-align: left   → text-align: start
+text-align: right  → text-align: end</pre>
+        <p class="verify"><b>Verify:</b> every paragraph's ragged edge is on the left in Arabic, and nothing is flush against the right edge of its box.</p>
+      </div>
+
+      <div class="box" id="spacing">
+        <h3><a href="#spacing">4. Arabic is not letter-spaced</a></h3>
+        <p>Arabic letters join into a single word shape. Tracking breaks the joins and reads as a rendering error, or as a child's handwriting. Do not delete the design, scope the reset.</p>
+        <pre>[lang="ar"], :lang(ar) { letter-spacing: normal; }
+/* and do not carry -0.02em headline tracking into the Arabic scale */</pre>
+        <p class="verify"><b>Verify:</b> zoom to 200% on an Arabic headline. The letters must still touch.</p>
+      </div>
+
+      <div class="box" id="bidi">
+        <h3><a href="#bidi">5. Prices, phones and Latin names are isolated</a></h3>
+        <p>Digits run left-to-right inside right-to-left text. Without isolation a price splits across the currency, a phone number reads backwards, and an asterisk lands above the wrong character. On a live Saudi homepage we found the price line reading <span dir="rtl" lang="ar">ابتداءً من <bdi>416.58*</bdi> شهرياً</span> with the asterisk thrown above the number.</p>
+        <pre>&lt;bdi&gt;1,299 ر.س&lt;/bdi&gt;
+&lt;span dir="ltr"&gt;+966 50 123 4567&lt;/span&gt;
+&lt;span dir="ltr"&gt;iPhone 17 Pro Max&lt;/span&gt; inside an Arabic sentence</pre>
+        <p class="verify"><b>Verify:</b> paste a price and a phone number into an Arabic sentence. Nothing moves when the line wraps.</p>
+      </div>
+
+      <div class="box" id="fonts">
+        <h3><a href="#fonts">6. The stack can actually draw Arabic</a></h3>
+        <p>A Latin-only family cannot render Arabic, so the browser substitutes the device font and the brand disappears at the moment it is being judged. A custom brand face may or may not carry Arabic; only rendering shows you.</p>
+        <pre>font-family: "Your Brand", "IBM Plex Sans Arabic",
+             "Noto Sans Arabic", system-ui, sans-serif;</pre>
+        <p class="verify"><b>Verify:</b> load the page with the brand font blocked. If the Arabic changes shape and the Latin does not, the brand face has no Arabic cut.</p>
+      </div>
+
+      <div class="box" id="scale">
+        <h3><a href="#scale">7. A type scale for Arabic, not the English one</a></h3>
+        <p>Arabic sits on a different baseline and needs more leading. The same 16px at the same line-height looks cramped, and headlines set at English tracking collide.</p>
+        <pre>[lang="ar"] { line-height: 1.8; letter-spacing: normal; }
+[lang="ar"] h1, [lang="ar"] h2 { line-height: 1.35; }</pre>
+        <p class="verify"><b>Verify:</b> Arabic paragraphs are visibly airier than the English ones, not tighter.</p>
+      </div>
+
+      <div class="box" id="icons">
+        <h3><a href="#icons">8. Directional icons mirror, and only those</a></h3>
+        <p>Chevrons, carets, breadcrumb slashes and carousel arrows are content, not decoration. One audit found 119 directional icons with 1 mirrored, so every "next" pointed the English way through the product.</p>
+        <pre>[dir="rtl"] .icon-chevron,
+[dir="rtl"] .icon-arrow-right { transform: scaleX(-1); }
+/* never mirror: clocks, logos, play buttons, checkmarks, media */</pre>
+        <p class="verify"><b>Verify:</b> walk a three-step flow in Arabic. Next goes left at every step.</p>
+      </div>
+
+      <div class="box" id="variants">
+        <h3><a href="#variants">9. The framework's RTL hook, and the spacing trap</a></h3>
+        <p>Tailwind and friends ship an RTL variant, which is cheaper than a separate stylesheet for the few rules that cannot be logical. The trap is sibling spacing: <code>space-x-*</code> compiled to physical margins in older versions and silently keeps the gap on the wrong side.</p>
+        <pre>&lt;div class="flex gap-4"&gt;          /* gap always flips */
+&lt;div class="ml-2 rtl:mr-2 rtl:ml-0"&gt;  /* when you must be explicit */</pre>
+        <p class="verify"><b>Verify:</b> toggle <code>dir</code> on the root and watch a toolbar. The gap must stay between the items.</p>
+      </div>
+
+      <div class="box" id="forms">
+        <h3><a href="#forms">10. Forms, the part buyers actually use</a></h3>
+        <p>Inputs, selects and validation messages are where an Arabic checkout fails quietly. Placeholders align left, error text lands on the wrong side of the field, and phone/date inputs reject Gulf formats.</p>
+        <pre>input { text-align: start; }
+input[type="tel"] { direction: ltr; text-align: end; }
+.error { text-align: start; }</pre>
+        <p class="verify"><b>Verify:</b> fill an Arabic checkout on a phone. Nothing should scroll sideways to show a full name or a card number.</p>
+      </div>
+
+      <div class="box" id="hreflang">
+        <h3><a href="#hreflang">11. Search engines are told the Arabic page exists</a></h3>
+        <p>Without hreflang the Arabic version never appears in Arabic results and the launch depends on paid traffic. This is a low-severity fault with the highest cost per line of code in the whole list.</p>
+        <pre>&lt;link rel="alternate" hreflang="ar" href="https://site.com/ar/"&gt;
+&lt;link rel="alternate" hreflang="en" href="https://site.com/"&gt;
+&lt;link rel="alternate" hreflang="x-default" href="https://site.com/"&gt;</pre>
+        <p class="verify"><b>Verify:</b> both versions declare each other, and neither is <code>noindex</code>.</p>
+      </div>
+
+      <div class="box" id="checklist">
+        <h3><a href="#checklist">12. Ten checks before every release</a></h3>
+        <p>Arabic breaks on the release after the one that fixed it, because a new component arrives written in English. Run these in a two-minute pass.</p>
+        <pre>1  dir="rtl" and lang="ar" on &lt;html&gt; of the Arabic build
+2  every page mirrors with no RTL stylesheet loaded
+3  320 / 768 / 1440 in RTL, no horizontal scroll
+4  one long Arabic label in every button and tab
+5  a price, a phone, a Latin brand name inside a sentence
+6  an Arabic headline at 200% zoom, letters still joined
+7  next/back through a three-step flow
+8  an empty and an invalid form field
+9  the brand font blocked: does Arabic still look right
+10 the audit re-run: the score went up, not down</pre>
+        <p class="verify"><b>Verify:</b> put this list in the pull request template. It is the only thing that stops the next feature undoing the work.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="calibration">
+    <h2 class="sec">This page checks itself</h2>
+    <p class="sec-sub">A source check cannot see a rendered page, so it is not the same measurement as a full audit. On the four sites where both exist and the page answers, here is how far apart they landed. If your number disagrees with a report, the report is right and this page is the fast version.</p>
+    <div class="tscroll"><table class="board">
+      <thead><tr><th>Site</th><th>This page</th><th>Full audit</th><th>Difference</th></tr></thead>
+      <tbody>
+        <tr><td class="dm">stc.com.sa/ar</td><td class="sc">47</td><td class="sc">51</td><td>−4</td></tr>
+        <tr><td class="dm">tailwindcss.com</td><td class="sc">52</td><td class="sc">51</td><td>+1</td></tr>
+        <tr><td class="dm">talabat.com/ar</td><td class="sc">70</td><td class="sc">79</td><td>−9</td></tr>
+        <tr><td class="dm">shopify.com</td><td class="sc">65</td><td class="sc">53</td><td>+12</td></tr>
+      </tbody>
+    </table></div>
+    <p class="micro">Measured 14 December 2026. The gap is the five rendered checks this page does not run.</p>
+  </section>
+
+  <div class="cta" id="fix">
+    <h2>Or have it fixed, at a fixed price</h2>
+    <p>The audit gives you the list. The build gives you the Arabic version: logical CSS, an Arabic type scale, bidi-safe numbers, mirrored icons, and a re-run audit that proves the score moved.</p>
+    <div class="prices">
+      <div class="price"><b>$80</b><span>Entry: five screens made right, three days</span></div>
+      <div class="price"><b>$600</b><span>Core: the whole product launched in Arabic</span></div>
+      <div class="price"><b>$250/mo</b><span>Care: new strings reviewed on every release</span></div>
+    </div>
+    <a class="btn" href="mailto:hikmo@tutamail.com?subject=Arabic%20version%20of%20our%20site">Send the URL, get a quote</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    Arabic readiness · <a href="/">the full audit and the fixed-price build</a> · No tracking, no cookies, nothing stored about the pages you check.
+  </div>
+</footer>
+
+<script>
+const CHECKS = [
+  ["Reading direction is declared", 16],
+  ["The document says it is Arabic", 6],
+  ["The layout is written direction-aware", 24],
+  ["Text is aligned to the reading start", 8],
+  ["The font stack can render Arabic", 16],
+  ["Arabic is not letter-spaced", 8],
+  ["Numbers and mixed text are isolated", 8],
+  ["Directional icons have a mirroring rule", 4],
+  ["Search engines are told an Arabic version exists", 4],
+  ["The markup has RTL-aware rules", 6]
+];
+
+const el = (id) => document.getElementById(id);
+
+const AR = {
+  dir:'اتجاه الصفحة غير معلن أو مثبّت على الإنجليزية، فالمتصفح لا يعرف أنها عربية.',
+  lang:'الصفحة لا تعلن أن لغتها العربية.',
+  mirror:'التصميم مبني على يسار ويمين بدل الخصائص المنطقية، فلن ينعكس مع العربي.',
+  align:'النصوص محاذاة لجهة فيزيائية بدل بداية السطر.',
+  font:'لا يوجد خط عربي في قائمة الخطوط، فسيستبدل المتصفح الخط بخط الجهاز.',
+  spacing:'تباعد الحروف مطبّق على النص العربي، فيفكّ اتصال الحروف.',
+  bidi:'الأسعار والأرقام غير معزولة، فتنقلب داخل الجملة العربية.',
+  icons:'أيقونات الاتجاه لا تنعكس، فالسهم يشير للجهة الإنجليزية.',
+  hreflang:'جوجل لا يعرف أن هناك نسخة عربية من الصفحة.',
+  variants:'لا توجد قواعد مخصّصة للاتجاه في الترميز.'
+};
+
+// weights section
+(function(){
+  const host = el('weights');
+  const frag = document.createDocumentFragment();
+  CHECKS.forEach(function(c){
+    const d = document.createElement('div');
+    d.className = 'box';
+    d.innerHTML = '<h3 style="font-size:15px">' + c[0] + '</h3>' +
+      '<div class="bar" style="width:100%;margin-top:10px"><i style="width:' + Math.round(c[1]/24*100) + '%"></i></div>' +
+      '<p style="margin-top:8px;font-size:13px;color:#6b7684">' + c[1] + ' of 100</p>';
+    frag.appendChild(d);
+  });
+  host.appendChild(frag);
+})();
+
+// leaderboard
+let BOARD = [];
+fetch('/leaderboard.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
+  BOARD = rows || [];
+  const body = el('board-body');
+  if (!rows || !rows.length){ body.innerHTML = '<tr><td colspan="4" class="skel">No published audits yet.</td></tr>'; return; }
+  rows.sort(function(a,b){ return b.score - a.score; });
+  body.innerHTML = rows.map(function(r){
+    const link = r.report ? '<a href="' + r.report + '">Full report</a>' : '<span style="color:#6b7684">Report publishing</span>';
+    return '<tr><td class="sc">' + r.score + '<div class="bar"><i style="width:' + r.score + '%"></i></div></td>' +
+      '<td class="dm">' + r.label + '<small>' + r.domain + '</small></td>' +
+      '<td>' + r.kind + '</td>' +
+      '<td>' + r.note + (r.shot ? '<img src="' + r.shot + '" alt="The Arabic page of ' + r.label + '" loading="lazy">' : '') +
+        '<br><span style="font-size:13px">' + link + ' · measured ' + r.measured + (r.blocked ? ' · <b style="color:#3d4653">blocks server requests</b>, measured in a browser' : '') + '</span></td></tr>';
+  }).join('');
+  el('board-note').textContent = 'Full audits measured on live pages on 13 December 2026, desktop 1440×900. Those numbers come from the fifteen-check pass in a real browser; the checker above runs ten of those fifteen checks on your source and is the fast version of the same thing.';
+}).catch(function(){
+  el('board-body').innerHTML = '<tr><td colspan="4" class="skel">The published audits could not load.</td></tr>';
+});
+
+const ANCHOR = {dir:'direction', lang:'direction', mirror:'logical', align:'align', font:'fonts', spacing:'spacing', bidi:'bidi', icons:'icons', hreflang:'hreflang', variants:'variants'};
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+function dial(score){
+  const r = 56, c = 2*Math.PI*r, off = c * (1 - score/100);
+  const col = score >= 80 ? '#0b6b5f' : score >= 60 ? '#0e8577' : score >= 40 ? '#a15c00' : '#b42318';
+  return '<div class="dial"><svg width="132" height="132" viewBox="0 0 132 132">' +
+    '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="#e5e9ef" stroke-width="11"/>' +
+    '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + off + '"/>' +
+    '</svg><div class="num">' + score + '<small>/100</small></div></div>';
+}
+
+function render(d){
+  const url = new URL(location.href);
+  url.searchParams.set('u', d.url.replace(/^https?:\/\//,''));
+  const share = url.toString();
+  const faults = d.topFaults.map(function(f){
+    return '<li class="fault ' + (f.status === 'warn' ? 'warn' : '') + '">' +
+      '<h3>' + esc(f.name) + ' <span style="color:#6b7684;font-weight:600">(' + f.points + ' of ' + f.weight + ')</span></h3>' +
+      '<p>' + esc(f.finding) + '</p>' +
+      '<p class="fix"><b>Fix:</b> ' + esc(f.fix) + '</p>' +
+      '<a class="more" href="#' + (ANCHOR[f.id] || 'fixes') + '">The rule behind this, with the code</a></li>';
+  }).join('');
+  const rows = d.checks.map(function(c){
+    return '<tr><td><span class="pill ' + c.status + '">' + (c.status === 'na' ? 'n/a' : c.status) + '</span>' + esc(c.name) +
+      '<span class="cfind">' + esc(c.finding) + '</span></td><td class="pts">' + c.points + '/' + c.weight + '</td></tr>';
+  }).join('');
+
+  const host = (function(){ try { return new URL(d.url).hostname.replace(/^www\./,''); } catch(e){ return ''; } })();
+  const pub = BOARD.filter(function(r){ return r.report && (host === r.domain || host.endsWith('.' + r.domain)); })[0];
+  const xref = pub
+    ? '<p class="xref">This site has a full audit: <b>' + pub.score + '/100</b> over fifteen checks in a real browser. <a href="' + pub.report + '">Read the report</a>, and compare the two numbers.</p>'
+    : '';
+  el('result').innerHTML =
+    '<div class="card">' +
+      '<div class="card-top">' +
+        '<div class="score-box">' + dial(d.score) +
+          '<div class="verdict">' + esc(d.verdict.label) + '</div>' +
+          '<p class="verdict-line">' + esc(d.verdict.line) + '</p>' +
+        '</div>' +
+        '<div class="who">' +
+          '<div class="dom">' + esc(d.url) + '</div>' +
+          '<p dir="rtl" lang="ar" style="margin:10px 0 0;font-size:14.5px;color:#3d4653;background:#f6f8fb;border:1px solid #e5e9ef;border-radius:9px;padding:10px 12px">' +
+            'النتيجة ' + d.score + ' من ١٠٠. ' + (d.topFaults[0] && AR[d.topFaults[0].id] ? esc(AR[d.topFaults[0].id]) : 'لا توجد مشكلة جوهرية في هذا الفحص.') +
+          '</p>' +
+          '<h2 style="margin-top:22px">What is costing you the points</h2>' +
+          '<ul class="faults">' + (faults || '<li class="fault warn"><h3>Nothing serious</h3><p>Every check this pass can see passed.</p></li>') + '</ul>' +
+        '</div>' +
+      '</div>' +
+      xref +
+      '<div class="share">' +
+        '<button id="copy" type="button">Copy link to this result</button>' +
+        '<span class="hint" id="copied">Send it to whoever owns your stylesheet.</span>' +
+      '</div>' +
+      '<details class="all"><summary>All ten checks</summary><div class="tscroll"><table class="checks"><tbody>' + rows + '</tbody></table></div></details>' +
+    '</div>';
+
+  const btn = el('copy');
+  if (btn) btn.addEventListener('click', function(){
+    navigator.clipboard.writeText(share).then(function(){
+      el('copied').textContent = 'Link copied. It re-runs the check when it is opened.';
+    }).catch(function(){ el('copied').textContent = share; });
+  });
+  el('result').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderError(msg, blocked){
+  el('result').innerHTML = '<div class="err"><h3>' + (blocked ? 'That site will not talk to a checker' : 'Could not check that page') + '</h3>' +
+    '<p>' + esc(msg) + '</p>' +
+    (blocked ? '<p style="margin-top:10px">The full audit opens the page in a real browser, which gets through where this does not. <a href="mailto:hikmo@tutamail.com?subject=Arabic%20audit%20for%20a%20site%20that%20blocks%20bots">Send the URL</a> and you get the report by reply.</p>' : '') +
+    '</div>';
+}
+
+async function run(raw){
+  const v = (raw || '').trim();
+  if (!v) return;
+  el('go').disabled = true;
+  el('go').textContent = 'Checking…';
+  el('result').innerHTML = '<div class="card"><div class="who"><div class="dom">' + esc(v) + '</div>' +
+    '<h2 class="skel">Reading the page and its stylesheets…</h2>' +
+    '<p class="skel" style="color:#6b7684;font-size:14px">Fetching the HTML, then up to eight stylesheets, then counting every left/right declaration against the direction-aware ones.</p></div></div>';
+  try {
+    const res = await fetch('/api/check?url=' + encodeURIComponent(v));
+    const d = await res.json();
+    if (d.error) renderError(d.error, d.blocked); else render(d);
+  } catch (e) {
+    renderError('The check did not finish. Try again, or a different page.', false);
+  } finally {
+    el('go').disabled = false;
+    el('go').textContent = 'Check my site';
+  }
+}
+
+el('f').addEventListener('submit', function(e){ e.preventDefault(); run(el('u').value); });
+(function(){
+  const q = new URLSearchParams(location.search).get('u');
+  if (q){ el('u').value = q; run(q); }
+})();
+</script>
+</body>
+</html>
