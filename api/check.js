@@ -149,16 +149,28 @@ function limited(ip){
   return b.n > 20;
 }
 
-// A counter that stores one number and nothing else: no URL, no IP, no cookie,
-// no per-run row. If the counter is slow or down, the check still answers.
-const COUNTER_URL = 'https://abacus.jasoncameron.dev/hit/arabic-readiness-2026/checks';
+// Counters that store numbers and nothing else: no URL, no IP, no cookie, no
+// per-run row. One running total, and one counter per UTC hour so a check can
+// be placed in time without recording anything about who ran it or what.
+// If the counters are slow or down, the check still answers.
+const COUNTER_BASE = 'https://abacus.jasoncameron.dev/hit/arabic-readiness-2026/';
+function hourKey(){
+  var iso = new Date().toISOString();          // 2026-12-15T09:...
+  return 'checks-h-' + iso.slice(0, 13).replace(/[-T:]/g, '');
+}
 async function bumpChecks(){
+  var ctl = new AbortController();
+  var t = setTimeout(function(){ ctl.abort(); }, 1200);
   try {
-    const ctl = new AbortController();
-    const t = setTimeout(function(){ ctl.abort(); }, 1200);
-    await fetch(COUNTER_URL, { signal: ctl.signal, cache: 'no-store' });
+    await Promise.allSettled([
+      fetch(COUNTER_BASE + 'checks', { signal: ctl.signal, cache: 'no-store' }),
+      fetch(COUNTER_BASE + hourKey(), { signal: ctl.signal, cache: 'no-store' })
+    ]);
+  } catch (e) {
+    /* counting must never break a check */
+  } finally {
     clearTimeout(t);
-  } catch (e) { /* counting must never break a check */ }
+  }
 }
 
 module.exports = async function handler(req, res){
