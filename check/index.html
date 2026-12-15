@@ -379,7 +379,6 @@ input[type="tel"] { direction: ltr; text-align: end; }
       <button type="submit" style="width:100%;border:0;border-radius:10px;padding:15px 18px;font:650 16px/1 inherit;font-family:inherit;cursor:pointer;background:#1f9d76;color:#fff">Send my site and get a quote</button>
       <p id="fix-status" class="micro" role="status" aria-live="polite" style="margin:12px 0 0"></p>
     </form>
-    <p class="micro" style="margin-top:14px">Or email <a href="mailto:hikmo@tutamail.com">hikmo@tutamail.com</a> with the URL.</p>
   </div>
 </div>
 
@@ -552,7 +551,7 @@ function render(d){
 function renderError(msg, blocked){
   el('result').innerHTML = '<div class="err"><h3>' + (blocked ? 'That site will not talk to a checker' : 'Could not check that page') + '</h3>' +
     '<p>' + esc(msg) + '</p>' +
-    (blocked ? '<p style="margin-top:10px">The full audit opens the page in a real browser, which gets through where this does not. <a href="mailto:hikmo@tutamail.com?subject=Arabic%20audit%20for%20a%20site%20that%20blocks%20bots">Send the URL</a> and you get the report by reply.</p>' : '') +
+    (blocked ? '<p style="margin-top:10px">The full audit opens the page in a real browser, which gets through where this does not. </p>' : '') +
     '</div>';
 }
 
@@ -591,9 +590,9 @@ document.addEventListener('submit', function(e){
     .then(function(r){ return r.ok; })
     .then(function(ok){
       if (ok) { f.reset(); st.textContent = 'You will get a reply with the fixed price for your site and the first three things I would change.'; }
-      else { st.innerHTML = 'That did not send. Email <a href="mailto:hikmo@tutamail.com">hikmo@tutamail.com</a> instead.'; }
+      else { st.innerHTML = 'That did not send. Try again in a moment.'; }
     })
-    .catch(function(){ st.innerHTML = 'That did not send. Email <a href="mailto:hikmo@tutamail.com">hikmo@tutamail.com</a> instead.'; });
+    .catch(function(){ st.innerHTML = 'That did not send. Try again in a moment.'; });
 });
 </script>
 </body>
