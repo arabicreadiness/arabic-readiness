@@ -1,0 +1,33 @@
+name: Deploy to Vercel
+
+# Every change to the site is a commit on main, and this deploys that commit.
+# Workflow-only and repo-housekeeping edits do not deploy.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.github/workflows/**'
+      - 'README.md'
+      - 'LICENSE'
+      - '.gitignore'
+      - '.vercelignore'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_k8ueO3DcaBCZBsXGboWon2H2
+      VERCEL_PROJECT_ID: prj_p9j3HcnXfHVuBozflF7xmHoTqTpb
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
