@@ -171,6 +171,16 @@
     "note": "656 physical left/right declarations against 18 direction-aware ones. 11 font stacks with no Arabic family in them."
   },
   {
+    "domain": "roshn.sa",
+    "label": "ROSHN",
+    "kind": "Real estate, Saudi Arabia",
+    "score": 62,
+    "measured": "2026-12-14",
+    "report": "/reports/roshn.sa.html",
+    "url": "https://roshn.sa/ar",
+    "note": "Six font stacks with no Arabic family in them, and 416 physical left/right declarations against 235 direction-aware ones. Measured between 62 and 71 across seven runs on 14 December, 62 in four of them; the difference is a banner that does not always load."
+  },
+  {
     "domain": "wasalt.sa",
     "label": "Wasalt",
     "kind": "Real estate, Saudi Arabia",
@@ -199,16 +209,6 @@
     "report": "/reports/foodics.com.html",
     "url": "https://www.foodics.com/ar/",
     "note": "1,288 physical left/right declarations against 247 direction-aware ones. 10 font stacks with no Arabic family in them."
-  },
-  {
-    "domain": "roshn.sa",
-    "label": "ROSHN",
-    "kind": "Real estate, Saudi Arabia",
-    "score": 71,
-    "measured": "2026-12-14",
-    "report": "/reports/roshn.sa.html",
-    "url": "https://roshn.sa/ar",
-    "note": "6 font stacks with no Arabic family in them. 416 physical left/right declarations against 235 direction-aware ones."
   },
   {
     "domain": "ounass.ae",

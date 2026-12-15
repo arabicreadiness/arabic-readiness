@@ -1,7 +1,5 @@
 # Arabic readiness
 
-[![Arabic readiness 79/100](https://arabic-readiness.vercel.app/api/badge?url=talabat.com)](https://arabic-readiness.vercel.app/check)
-
 Score any web page's Arabic and RTL readiness from its HTML and CSS. Ten checks, a score out of 100, and the exact declarations that cost you the points. No browser, no signup, no API key.
 
 - Live checker: <https://arabic-readiness.vercel.app/check>
@@ -122,3 +120,24 @@ MIT. See [LICENSE](LICENSE).
 ---
 
 Built and maintained by the studio behind the Arabic & RTL launch service at <https://arabic-readiness.vercel.app>. The checker is free and stays free; the paid work is the fix, not the diagnosis.
+
+## Repository layout
+
+This is the source of the live site at <https://arabic-readiness.vercel.app>. There is no build step: Vercel serves these files as they are and runs `api/check.js` as a serverless function.
+
+- `index.html` - the landing page
+- `check/index.html` - the checker page
+- `api/check.js` - the only serverless function; the scoring engine is inlined in this file
+- `leaderboard.json` - the published board
+- `reports/` - the published audit pages, one HTML file per site
+- `demo/broken.html`, `demo/fixed.html` - the before/after demo
+- `assets/` - images used by the pages
+- `sitemap.xml`, `robots.txt`, `sample-audit.html`
+
+`README.md`, `LICENSE`, `.gitignore` and `.vercelignore` stay out of the deployment (see `.vercelignore`).
+
+Deploying: push to `main`. Vercel builds and promotes the commit.
+
+## Licence
+
+MIT. See `LICENSE`.
